@@ -44,6 +44,7 @@ public:
     }
 
     float stddev() const {
+        assert(!empty());
         return std::sqrt(var());
     }
 
