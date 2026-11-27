@@ -6,7 +6,7 @@ BIN = bin
 .PHONY: all
 all: $(BIN)/sstat
 
-$(BIN)/sstat: sstat.cpp | $(BIN)
+$(BIN)/sstat: sstat.cpp stream_stat.hpp | $(BIN)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 $(BIN):
