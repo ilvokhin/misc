@@ -6,14 +6,14 @@ BIN = bin
 .PHONY: all
 all: $(BIN)/sstat
 
-$(BIN)/sstat: sstat.cpp stream-stat.hpp | $(BIN)
+$(BIN)/sstat: sstat.cpp stream_stat.hpp | $(BIN)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 .PHONY: test
-test: $(BIN)/stream-stat-test
-	$(BIN)/stream-stat-test
+test: $(BIN)/stream_stat_test
+	$(BIN)/stream_stat_test
 
-$(BIN)/stream-stat-test: test/stream-stat-test.cpp stream-stat.hpp | $(BIN)
+$(BIN)/stream_stat_test: test/stream_stat_test.cpp stream_stat.hpp | $(BIN)
 	$(CXX) $(CXXFLAGS) $< -lgtest -lgtest_main -o $@
 
 $(BIN):
