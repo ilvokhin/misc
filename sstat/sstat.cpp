@@ -1,4 +1,4 @@
-#include "stream_stat.hpp"
+#include "stream-stat.hpp"
 
 #include <iostream>
 #include <print>
