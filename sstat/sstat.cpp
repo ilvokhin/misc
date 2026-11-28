@@ -30,7 +30,7 @@ int main() {
 
         while (beg < end) {
             beg = remove_leading_spaces(beg, end);
-            float value{0.f};
+            double value{0.0};
             auto [next, ec] = std::from_chars(beg, end, value);
             if (ec != std::errc()) {
                 std::print(
