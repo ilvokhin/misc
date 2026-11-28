@@ -2,18 +2,25 @@ package main
 
 import (
 	"math"
+	"slices"
 	"testing"
 )
 
 func TestAdd(t *testing.T) {
 	s := Stat{}
+	values := []float64{-1.0, 1.0, 2.0, 3.0}
 
-	s.Add(-1.0)
-	s.Add(1.0)
-	s.Add(2.0)
-	s.Add(3.0)
+	for _, v := range values {
+		s.Add(v)
+	}
 
-	want := Stat{N: 4, Mean: 1.25, M2: 8.75, Min: -1.0, Max: 3.0}
+	want := Stat{
+		N:    4,
+		Mean: (-1.0 + 1.0 + 2.0 + 3.0) / 4,
+		M2:   8.75,
+		Min:  slices.Min(values),
+		Max:  slices.Max(values),
+	}
 	if s != want {
 		t.Errorf("Add(): got: %v, want: %v", s, want)
 	}

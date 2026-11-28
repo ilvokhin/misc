@@ -19,6 +19,7 @@ type Stat struct {
 }
 
 func (s *Stat) Add(value float64) {
+	// Implementation of Welford's online algorithm.
 	s.N++
 	prevMean := s.Mean
 	s.Mean += (value - prevMean) / float64(s.N)
