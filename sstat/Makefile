@@ -7,8 +7,12 @@ $(BIN)/sstat: sstat.go | $(BIN)
 	go build -o $(BIN)/sstat sstat.go
 
 .PHONY: test
-test: sstat.go sstat_test.go
+test: $(wildcard *.go)
 	go test
+
+.PHONY: format
+format: $(wildcard *.go)
+	go fmt
 
 $(BIN):
 	mkdir -p $(BIN)
