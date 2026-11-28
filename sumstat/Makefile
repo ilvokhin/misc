@@ -1,10 +1,10 @@
 BIN = bin
 
 .PHONY: all
-all: $(BIN)/sstat
+all: $(BIN)/sumstat
 
-$(BIN)/sstat: sstat.go | $(BIN)
-	go build -o $(BIN)/sstat sstat.go
+$(BIN)/sumstat: sumstat.go | $(BIN)
+	go build -o $(BIN)/sumstat sumstat.go
 
 .PHONY: test
 test: $(wildcard *.go)
